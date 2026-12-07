@@ -56,7 +56,20 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th{background:#edf3ee
 .bad{color:var(--r);font-weight:700}.ok{color:var(--g);font-weight:700}.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .ac{display:flex;align-items:center;gap:10px;background:var(--w);border:1px solid var(--ln);border-radius:12px;padding:9px 12px;margin:6px 0;flex-wrap:wrap}.ac .m{flex:1;min-width:140px;font-weight:700}.ac small{color:var(--mu);font-weight:400;margin-left:6px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;display:none;z-index:9;max-width:90vw}
-</style></head><body><div id="app"></div><div id="toast"></div>
+html{-webkit-text-size-adjust:100%}
+.grid{align-items:start}
+.tile .nt{font-size:16px}
+.pri:disabled{opacity:.6;cursor:default}
+@media(max-width:760px){input,input[type=date],input[type=password]{font-size:16px}.bar{position:static}.nav{position:static}.nav button{padding:10px 9px;font-size:15px}.me{font-size:13px}.bc{font-size:32px}}
+#syn{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:8;display:none}
+.syn{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700;opacity:.92}
+.syn.bad{background:var(--r)}
+.pc i.er{color:var(--r)}.pc.on i.er{color:#ffd0c8}
+@keyframes sk{to{background-position:-200% 0}}
+.sk{background:linear-gradient(90deg,#e9f0eb 25%,#f6faf7 50%,#e9f0eb 75%);background-size:200% 100%;animation:sk 1.2s infinite;border-color:#e3ece6;color:transparent;pointer-events:none}
+.tile.sk{min-height:96px}.pc.sk{min-width:80px;height:58px}
+.grid.ld .tile{opacity:.55;pointer-events:none}
+</style></head><body><div id="app"></div><div id="toast"></div><div id="syn"></div>
 <script>
 const $=s=>document.querySelector(s);
 let U=null,T=null,timer=null,cur=null,SCH=null,VIEW=null,PEND=null,LANG='zh';
@@ -82,7 +95,7 @@ const EN={'福瑞斯特<br>中小學':'Forestry<br>School','福瑞斯特':'Fores
 '未設定初始碼的教師無法登入。輸入生日月日四碼（如 0315），也可用來重設忘記的密碼或解除鎖定。':'Teachers without an initial code cannot sign in. Enter a 4-digit code (e.g. 0315); this also resets a forgotten password or unlocks an account.',
 '已鎖定':'Locked','已自訂密碼':'Custom password','使用初始碼':'Initial code','未設定':'Not set','新初始碼':'New initial code','設定':'Set','已設定':'Saved',
 '帳號或密碼錯誤':'Incorrect account or password','登入失敗過多，帳號暫時鎖定，請 10 分鐘後再試':'Too many failed attempts. Account locked for 10 minutes.','登入逾時，請重新登入':'Session expired. Please sign in again.',
-'無權限':'No permission','請設定新密碼':'Set a new password','首次登入或仍使用初始密碼，必須先更改密碼才能使用系統。':'You are using the initial password. You must change it before using the system.','再輸入一次新密碼':'Confirm new password','兩次輸入的密碼不一致':'Passwords do not match','確認並進入':'Confirm and continue','請先修改密碼':'Please change your password first','新密碼不可與目前密碼相同':'The new password must differ from the current one','不可使用 0000 作為密碼':'0000 cannot be used as a password','目前密碼不正確':'Current password is incorrect','密碼需為四位數字':'Password must be 4 digits','密碼至少 4 碼':'Password must be at least 4 characters','不能點未來的日期':'Cannot take attendance for a future date',
+'無權限':'No permission','代課':'Substitute','儲存中':'Saving','載入已點名資料…':'Loading saved attendance…','有 {n} 筆點名尚未送出，登入後會自動補送。':'{n} attendance record(s) not sent yet. They will be sent automatically after you sign in.','未儲存':'Not saved','同步中…':'Syncing…','有 {n} 筆未儲存，點此重試':'{n} not saved — tap to retry','還有資料尚未同步，確定要登出嗎？':'Some changes are not synced yet. Sign out anyway?','儲存中…':'Saving…','請設定新密碼':'Set a new password','首次登入或仍使用初始密碼，必須先更改密碼才能使用系統。':'You are using the initial password. You must change it before using the system.','再輸入一次新密碼':'Confirm new password','兩次輸入的密碼不一致':'Passwords do not match','確認並進入':'Confirm and continue','請先修改密碼':'Please change your password first','新密碼不可與目前密碼相同':'The new password must differ from the current one','不可使用 0000 作為密碼':'0000 cannot be used as a password','目前密碼不正確':'Current password is incorrect','密碼需為四位數字':'Password must be 4 digits','密碼至少 4 碼':'Password must be at least 4 characters','不能點未來的日期':'Cannot take attendance for a future date',
 '超過 7 天，請洽學務處補登':'Over 7 days ago — please contact the Office of Student Affairs','找不到這堂課':'Class not found','週末無課程':'No classes on weekends','這天沒有您的課':'You have no classes on this day'};
 const SUBJ={'國文':'Chinese','國語':'Chinese','國語文':'Chinese','數學':'Math','英文':'English','自然':'Science','社會':'Social Studies','生活':'Living','健康':'Health','公民':'Civics','地理':'Geography','歷史':'History','體育':'P.E.','音樂':'Music','美術':'Art','視覺藝術':'Visual Arts','表演藝術':'Performing Arts','綜合':'Integrated Activities','資訊科技':'IT','生活科技':'Living Technology','資訊/生活科技':'IT / Living Tech','童軍':'Scouts','家政':'Home Economics','輔導':'Guidance','課輔':'Tutoring','本土語':'Local Language','班/週會':'Homeroom / Assembly','國際視野':'Global Vision','奧數':'Math Olympiad','邏輯思維':'Logical Thinking','閱讀理解':'Reading Comprehension','閱讀與寫作':'Reading & Writing','悅讀世界':'Reading World','漫遊世界':'World Tour','硬筆書法':'Handwriting','小提琴':'Violin','律動':'Rhythm & Movement','高爾夫':'Golf','趣讀古今文學':'Classical Literature','生活(美)':'Living (Art)','生活(音)':'Living (Music)'};
 const tr=(k,v)=>{let s=(LANG==='en'&&EN[k])||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
@@ -101,17 +114,17 @@ function setLang(){PEND=$('#stu')?[...document.querySelectorAll('#stu .tile')].m
 LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('lang',LANG)}catch(e){}document.documentElement.lang=LANG==='en'?'en':'zh-Hant';setTitle();VIEW&&VIEW()}
 function applyPend(){if(!PEND)return;PEND.forEach(([id,st,nt])=>{const t=document.querySelector(`#stu .tile[data-id="${id}"]`);if(t){setSt(t,st);t.querySelector('.nt').value=nt}});PEND=null;count()}
 function toast(m){const t=$('#toast');t.textContent=bm(m);t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
-async function run(f,...a){try{return await rpc(f,...a)}catch(e){const m=(e.message||e)+'';toast(m);if(/逾時/.test(m))logout();throw e}}
+async function run(f,...a){try{return await rpc(f,...a)}catch(e){const m=(e.message||e)+'';toast(m);if(/逾時/.test(m))logout(true);throw e}}
 const NAV=[['dash','今日儀表板'],['proxy','代點名'],['q','出缺席查詢'],['t','教師帳號']];
 function page(h,tab){$('#app').innerHTML=`<header class="bar"><div class="bw"><div class="brand"><b>${tr('福瑞斯特中小學')}</b><span>${tr('點名系統')}</span></div><div class="me">${esc(U.name)}<i>${tr(U.role)}</i><button onclick="setLang()">${LANG==='en'?'中文':'EN'}</button><button onclick="pw()">${tr('改密碼')}</button><button onclick="logout()">${tr('登出')}</button></div></div>
 ${U.role==='管理者'?`<nav class="nav">${NAV.map(([k,n])=>`<button class="${k===tab?'on':''}" onclick="adminView('${k}')">${tr(n)}</button>`).join('')}</nav>`:''}</header><main>${h}</main>`}
 function loginView(){clearInterval(timer);VIEW=loginView;
 $('#app').innerHTML=`<div class="lg"><div class="hero"><div><div class="big">${tr('福瑞斯特<br>中小學')}</div><div class="sub">${tr('線上點名系統')}</div></div><div class="dt">${fmt(new Date().toLocaleDateString('sv'))}</div></div>
-<form onsubmit="return false">${langBtn()}<h1>${tr('登入')}</h1><p class="mu" style="margin:0">${tr('帳號為您的姓名；初始密碼為0000。')}</p>
+<form onsubmit="return false">${langBtn()}<h1>${tr('登入')}</h1><p class="mu" style="margin:0">${tr('帳號為您的姓名；初始密碼為0000。')}</p>${HOLD.length?`<div class="note">${tr('有 {n} 筆點名尚未送出，登入後會自動補送。',{n:HOLD.length})}</div>`:''}
 <input id="a" placeholder="${tr('帳號')}" autocomplete="username"><input id="p" type="password" placeholder="${tr('密碼')}" autocomplete="current-password"><button class="pri" id="go" type="button">${tr('登入')}</button></form></div>`;
 $('#p').addEventListener('keydown',e=>{if(e.key==='Enter')go()});$('#go').onclick=go;
 async function go(){const pv=$('#p').value.trim(),r=await run('login',$('#a').value,pv).catch(()=>null);if(!r)return;if(!r.ok)return toast(r.msg);
-U=r;T=r.token;if(r.usingInit)return forcePw(pv);r.role==='管理者'?adminView('dash'):teacherView(r.today)}}
+U=r;T=r.token;if(r.usingInit)return forcePw(pv);resume();r.role==='管理者'?adminView('dash'):teacherView(r.today)}}
 /* 仍是初始密碼：必須先改密碼才能進入(後端也會擋掉其他所有操作) */
 function forcePw(old){clearInterval(timer);VIEW=()=>forcePw(old);const adm=U.role==='管理者';
 $('#app').innerHTML=`<div class="lg"><div class="hero"><div><div class="big">${tr('福瑞斯特<br>中小學')}</div><div class="sub">${tr('線上點名系統')}</div></div><div class="dt">${esc(U.name)}</div></div>
@@ -120,52 +133,102 @@ $('#app').innerHTML=`<div class="lg"><div class="hero"><div><div class="big">${t
 $('#n2').addEventListener('keydown',e=>{if(e.key==='Enter')fin()});$('#ok').onclick=fin;
 async function fin(){const a=$('#n1').value.trim(),b=$('#n2').value.trim();
 if(adm?a.length<4:!/^\d{4}$/.test(a))return toast(adm?'密碼至少 4 碼':'密碼需為四位數字');if(a!==b)return toast('兩次輸入的密碼不一致');
-const ok=await run('changePw',T,old,a).catch(()=>null);if(!ok)return;U.usingInit=false;toast('密碼已更新');adm?adminView('dash'):teacherView(U.today)}}
-function logout(){U=T=null;loginView()}
+const ok=await run('changePw',T,old,a).catch(()=>null);if(!ok)return;U.usingInit=false;resume();toast('密碼已更新');adm?adminView('dash'):teacherView(U.today)}}
+function logout(force){RC={};PX=null;if(!force&&(QUEUE.length||FAILS.length)&&!confirm(tr('還有資料尚未同步，確定要登出嗎？')))return;U=T=null;loginView()}
 async function pw(){const o=prompt(tr('目前密碼'));if(o===null)return;const n=prompt(tr(U.role==='管理者'?'新密碼(至少 4 碼)':'新密碼(四位數字)'));if(n===null)return;
 await run('changePw',T,o,n).then(()=>toast('密碼已更新')).catch(()=>0)}
 function tbl(r,h){return r.length?`<div class="sc"><table><tr>${h.map(x=>`<th>${tr(x)}</th>`).join('')}</tr>${r.map(a=>`<tr>${a.map(v=>`<td>${typeof v==='string'&&v.startsWith('<')?v:esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>`:`<div class="empty">${tr('沒有資料')}</div>`}
 const nm=s=>LANG==='en'&&s.en?s.en:s.name;
 
 /* ---- 點名名單(老師與管理者共用) ---- */
+const SKT=n=>`<div class="grid">${'<div class="tile sk"></div>'.repeat(n)}</div>`;
 function rollHTML(r,d){const x=r.slot;let live='';
 if(d===U.today&&x.start){const n=nowM(),a=mins(x.start),b=mins(x.end);if(n>=a&&n<=b)live=`<div class="lv"><i style="width:${Math.round((n-a)/(b-a)*100)}%"></i></div><span>${tr('上課中，距下課 {m} 分鐘',{m:b-n})}</span>`}
-return `<div class="ban"><div><div class="bc">${tr('{c} 班',{c:esc(x.cls)})}</div><div class="bs">${esc(sub(x.subject))}　${tr('第 {p} 節',{p:x.period})}　${x.start}–${x.end}${U.role==='管理者'?'　'+esc(x.teacher):''}</div>${r.done?`<span class="chip g">${tr('已點名，可修改')}</span>`:''}</div><div class="bl">${live}</div></div>
+return `<div class="ban"><div><div class="bc">${tr('{c} 班',{c:esc(x.cls)})}</div><div class="bs">${esc(sub(x.subject))}　${tr('第 {p} 節',{p:x.period})}　${x.start}–${x.end}${U.role==='管理者'?'　'+esc(x.teacher):''}</div>${r.done?`<span class="chip g">${tr('已點名，可修改')}</span> `:''}${x.orig?`<span class="chip a">${tr('代課')}：${esc(x.orig)}</span>`:''}</div><div class="bl">${live}</div></div>
 ${r.warn?`<div class="note">${tr('尚未建立此分組的學生名單，目前顯示全年級學生。請只把本組缺席的學生點成「缺席」，出席者不用動；並請學務處在「分組名單」工作表建立名單。')}</div>`:''}
-<div class="mu">${tr('預設全員出席。點一下姓名＝缺席，再點一下恢復出席。')}</div>
-<div class="grid" id="stu">${r.students.map(s=>{const st=s.st==='出席'?'出席':'缺席';return `<div class="tile" data-id="${s.id}" data-st="${st}" onclick="tog(this)"><span class="no">${s.no}</span><b>${esc(nm(s))}</b>${LANG==='en'&&s.en?`<small>${esc(s.name)}</small>`:''}${r.warn?`<small>${esc(s.cls)}</small>`:''}<em>${tr(st)}</em><input class="nt" placeholder="${tr('備註（選填）')}" value="${esc(s.note)}" onclick="event.stopPropagation()"></div>`}).join('')}</div>
-<div class="dock"><div id="cnt"></div><button class="ghost" onclick="allIn()">${tr('全部出席')}</button><button class="pri" onclick="save()">${tr('儲存點名')}</button></div>`}
+<div class="mu">${tr('預設全員出席。點一下姓名＝缺席，再點一下恢復出席。')}${r.loading?'　'+tr('載入已點名資料…'):''}</div>
+${r.sk?SKT(12):`<div class="grid${r.loading?' ld':''}" id="stu">${r.students.map(s=>{const st=s.st==='出席'?'出席':'缺席';return `<div class="tile" data-id="${s.id}" data-st="${st}" onclick="tog(this)"><span class="no">${s.no}</span><b>${esc(nm(s))}</b>${LANG==='en'&&s.en?`<small>${esc(s.name)}</small>`:''}${r.warn?`<small>${esc(s.cls)}</small>`:''}<em>${tr(st)}</em><input class="nt" placeholder="${tr('備註（選填）')}" value="${esc(s.note)}" onclick="event.stopPropagation()"></div>`}).join('')}</div>
+<div class="dock"><div id="cnt"></div><button class="ghost" onclick="allIn()">${tr('全部出席')}</button><button class="pri" onclick="save()"${r.loading?' disabled':''}>${tr('儲存點名')}</button></div>`}`}
 function setSt(t,v){t.dataset.st=v;t.querySelector('em').textContent=tr(v)}
 function tog(t){setSt(t,t.dataset.st==='缺席'?'出席':'缺席');count()}
 function count(){const n=document.querySelectorAll('#stu .tile').length,a=document.querySelectorAll('#stu .tile[data-st="缺席"]').length;$('#cnt').innerHTML=tr('應到 {n} 人　<b>{a}</b> 人缺席',{n,a})}
 function allIn(){document.querySelectorAll('#stu .tile').forEach(t=>setSt(t,'出席'));count()}
-async function save(){const list=[...document.querySelectorAll('#stu .tile')].map(e=>({id:e.dataset.id,st:e.dataset.st,note:e.querySelector('.nt').value}));
-const r=await run('saveAttendance',T,cur.d,cur.p,cur.c,list).catch(()=>null);if(!r)return;toast(tr('已儲存，缺席 {a} 人',{a:r.abs}));
+function save(){return U.role==='管理者'?saveAdmin():saveBg()}
+async function saveAdmin(){const bt=document.querySelector('.dock .pri');if(bt&&bt.disabled)return;
+const list=[...document.querySelectorAll('#stu .tile')].map(e=>({id:e.dataset.id,st:e.dataset.st,note:e.querySelector('.nt').value}));
+if(bt){bt.disabled=true;bt.textContent=tr('儲存中…')}
+const r=await run('saveAttendance',T,cur.d,cur.p,cur.c,list).catch(()=>null);
+if(!r){if(bt){bt.disabled=false;bt.textContent=tr('儲存點名')}return}
+toast(tr('已儲存，缺席 {a} 人',{a:r.abs}));
 if(U.role==='管理者')return adminView('proxy');
+const R0=SCH.R[cur.p+'|'+cur.c];if(R0){R0.done=true;R0.students.forEach(s=>{const e=list.find(l=>l.id===s.id);if(e){s.st=e.st;s.note=e.note}})}
 SCH.items[SCH.i].done=true;const nx=SCH.items.findIndex((y,j)=>j>SCH.i&&!y.done);pick(nx>=0?nx:SCH.i)}
+
+/* ---- 背景儲存：按「儲存點名」立刻換下一節，資料排隊在背景送出，失敗會自動重試並提示 ---- */
+let QUEUE=[],FAILS=[],HOLD=[],BUSY=false;const QK='fr_queue';
+function persist(){try{const a=QUEUE.concat(FAILS,HOLD);if(a.length)localStorage.setItem(QK,JSON.stringify(a));else localStorage.removeItem(QK)}catch(e){}}
+function loadQ(){try{const lim=Date.now()-12*36e5;HOLD=JSON.parse(localStorage.getItem(QK)||'[]').filter(j=>j&&j.at>lim)}catch(e){HOLD=[]}}
+function flushNow(){if(!T||!QUEUE.length||!window.API_URL)return;(BUSY?QUEUE.slice(1):QUEUE).forEach(j=>{try{fetch(window.API_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'saveAttendance',args:[T,j.d,j.p,j.c,j.list]})}).catch(()=>{})}catch(e){}})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushNow()});window.addEventListener('pagehide',flushNow);
+function saveBg(){const list=[...document.querySelectorAll('#stu .tile')].map(e=>({id:e.dataset.id,st:e.dataset.st,note:e.querySelector('.nt').value}));
+const j={u:U.name,at:Date.now(),d:cur.d,p:cur.p,c:cur.c,list,key:cur.d+'|'+cur.p+'|'+cur.c};
+const head=BUSY?QUEUE[0]:null;QUEUE=QUEUE.filter(q=>q.key!==j.key||q===head);FAILS=FAILS.filter(q=>q.key!==j.key);
+QUEUE.push(j);applyLocal(j);SCH.items[SCH.i].sync='pend';
+toast(tr('已儲存，缺席 {a} 人',{a:list.filter(x=>x.st==='缺席').length}));
+const nx=SCH.items.findIndex((y,k)=>k>SCH.i&&!y.done);pick(nx>=0?nx:SCH.i);renderSync();pump()}
+function applyLocal(j){const it=SCH.items.find(x=>x.period===j.p&&x.cls===j.c);if(it)it.done=true;
+const R0=SCH.R[j.p+'|'+j.c];if(R0){R0.done=true;R0.students.forEach(s=>{const e=j.list.find(l=>l.id===s.id);if(e){s.st=e.st;s.note=e.note}})}}
+function applyJobs(){QUEUE.concat(FAILS).forEach(j=>{if(!SCH||j.d!==SCH.d)return;applyLocal(j);const it=SCH.items.find(x=>x.period===j.p&&x.cls===j.c);if(it)it.sync=FAILS.includes(j)?'fail':'pend'})}
+function mark(j,v){if(SCH&&SCH.d===j.d){const it=SCH.items.find(x=>x.period===j.p&&x.cls===j.c);if(it)it.sync=v;if($('#chips'))drawChips()}renderSync()}
+function renderSync(){persist();const e=$('#syn');if(!e)return;const f=FAILS.length,n=QUEUE.length;
+if(f){e.innerHTML=`<button class="syn bad" onclick="retry()">${tr('有 {n} 筆未儲存，點此重試',{n:f})}</button>`;e.style.display='block'}
+else if(n){e.innerHTML=`<span class="syn">${tr('同步中…')}</span>`;e.style.display='block'}else e.style.display='none'}
+function retry(){const f=FAILS;FAILS=[];QUEUE.push(...f);f.forEach(j=>mark(j,'pend'));renderSync();pump()}
+function resume(){if(!U)return;const mine=j=>j.u===U.name,all=FAILS.concat(HOLD);FAILS=[];HOLD=all.filter(j=>!mine(j));
+all.filter(mine).sort((a,b)=>a.at-b.at).forEach(j=>{if(!QUEUE.some(q=>q.key===j.key))QUEUE.push(j)});renderSync();if(QUEUE.length)pump()}
+async function pump(){if(BUSY)return;BUSY=true;let expired=false;
+while(QUEUE.length&&T){const j=QUEUE[0];
+try{await rpc('saveAttendance',T,j.d,j.p,j.c,j.list);QUEUE.shift();mark(j,'')}
+catch(e){const m=String(e&&e.message||e),net=e instanceof TypeError||/Failed to fetch|Load failed|NetworkError/i.test(m);
+if(net&&(j.tries=(j.tries||0)+1)<=3){await new Promise(r=>setTimeout(r,2000*j.tries));continue}
+QUEUE.shift();j.tries=0;FAILS.push(j);mark(j,'fail');
+if(/逾時/.test(m)){expired=true;break}toast(net?'網路不穩，尚未儲存，請點下方按鈕重試':m)}}
+BUSY=false;renderSync();if(expired){toast('登入逾時，請重新登入');logout(true)}}
+window.addEventListener('beforeunload',e=>{if(QUEUE.length||FAILS.length){e.preventDefault();e.returnValue=''}});
 
 /* ---- 教師:開啟就直接顯示本節名單 ---- */
 async function teacherView(d,keep){clearInterval(timer);d=d||U.today;VIEW=()=>teacherView(d,SCH&&SCH.d===d?SCH.i:undefined);
-page(`<div class="hd"><div><h1>${fmt(d)}</h1><div id="wk" class="mu">&nbsp;</div></div><input type="date" id="d" value="${d}" max="${U.today}"></div><div id="chips"></div><div id="roll" class="mu">${tr('載入中…')}</div>`);
+page(`<div class="hd"><div><h1>${fmt(d)}</h1><div id="wk" class="mu">&nbsp;</div></div><input type="date" id="d" value="${d}" max="${U.today}"></div><div id="chips"><div class="pcs">${'<div class="pc sk"></div>'.repeat(4)}</div></div><div id="roll">${SKT(12)}</div>`);
 $('#d').onchange=()=>teacherView($('#d').value||U.today);
-const r=await run('getSchedule',T,d).catch(()=>null);if(!r)return;SCH={d,items:r.items,i:0};
+const r=await run('getSchedule',T,d).catch(()=>null);if(!r)return;SCH={d,items:r.items,R:r.rosters||{},i:0};applyJobs();
 $('#wk').textContent=(r.week>0?wkTxt(r.week,r.type,r.cycle):'')+(r.items.length?tr('　共 {n} 堂，已點名 {k} 堂',{n:r.items.length,k:r.items.filter(x=>x.done).length}):'');
 if(!r.items.length){$('#roll').innerHTML=`<div class="empty">${esc(bm(r.msg))}</div>`;return}
 let i=keep;if(i===undefined){if(d!==U.today)i=Math.max(0,r.items.findIndex(x=>!x.done));else{const n=nowM(),L=r.items;
 i=L.findIndex(x=>x.start&&mins(x.start)<=n&&n<=mins(x.end)+5);if(i<0)i=L.findIndex(x=>x.start&&mins(x.start)>n);if(i<0)i=L.length-1}}
 pick(i)}
-async function pick(i){SCH.i=i;const x=SCH.items[i];
-$('#chips').innerHTML=`<div class="pcs">${SCH.items.map((y,j)=>`<button class="pc ${j===i?'on':''}" onclick="pick(${j})"><b>${tr('第{p}節',{p:y.period})}</b><span>${esc(y.cls)}</span>${y.done?`<i>${tr('已點')}</i>`:''}</button>`).join('')}</div>`;
-$('#roll').innerHTML=`<div class="mu">${tr('載入名單…')}</div>`;
-const r=await run('getRoster',T,SCH.d,x.period,x.cls).catch(()=>null);if(!r||SCH.i!==i)return;
+function drawChips(){const i=SCH.i;$('#chips').innerHTML=`<div class="pcs">${SCH.items.map((y,j)=>`<button class="pc ${j===i?'on':''}" onclick="pick(${j})"><b>${tr('第{p}節',{p:y.period})}</b><span>${esc(y.cls)}</span>${y.orig?`<i>${tr('代課')}</i>`:''}${y.sync==='fail'?`<i class="er">${tr('未儲存')}</i>`:y.sync==='pend'?`<i>${tr('儲存中')}</i>`:y.done?`<i>${tr('已點')}</i>`:''}</button>`).join('')}</div>`}
+function syncCur(){if(!cur||!SCH||!$('#stu'))return;const R0=SCH.R[cur.p+'|'+cur.c];if(!R0)return;
+document.querySelectorAll('#stu .tile').forEach(e=>{const s=R0.students.find(z=>z.id===e.dataset.id);if(s){s.st=e.dataset.st;s.note=e.querySelector('.nt').value}})}
+async function pick(i){syncCur();SCH.i=i;const x=SCH.items[i];
+drawChips();
+const key=x.period+'|'+x.cls;let r=SCH.R[key];
+if(!r){$('#roll').innerHTML=SKT(12);r=await run('getRoster',T,SCH.d,x.period,x.cls).catch(()=>null);if(!r||SCH.i!==i)return;SCH.R[key]=r}
 cur={d:SCH.d,p:x.period,c:x.cls};$('#roll').innerHTML=rollHTML(r,SCH.d);count();applyPend()}
 
 /* ---- 學務處 ---- */
 function adminView(tab){clearInterval(timer);VIEW=()=>adminView(tab);page('<div id="pg"></div>',tab);({dash,proxy,q,t}[tab])()}
-async function openR(d,p,c){const r=await run('getRoster',T,d,p,c).catch(()=>null);if(!r)return;cur={d,p,c};clearInterval(timer);VIEW=()=>openR(d,p,c);
-page(`<button class="ln" onclick="adminView('proxy')">${tr('‹ 返回代點名')}</button><div class="mu">${fmt(d)}</div>${rollHTML(r,d)}`,'proxy');count();applyPend()}
+let PX=null,RC={};
+async function openR(d,p,c){clearInterval(timer);VIEW=()=>openR(d,p,c);cur={d,p,c};
+const x=PX&&PX.d===d&&PX.slots.find(z=>z.period===p&&z.cls===c),rc=RC[d]&&RC[d][c];
+const shell=h=>page(`<button class="ln" onclick="adminView('proxy')">${tr('‹ 返回代點名')}</button><div class="mu">${fmt(d)}</div><div id="rl">${h}</div>`,'proxy');
+const show=r=>{const e=$('#rl');if(!e||cur.d!==d||cur.p!==p||cur.c!==c)return;e.innerHTML=rollHTML(r,d);count();applyPend()};
+/* 名單先立刻顯示：有本地名單就直接用；還沒點過名的班級完全不必等伺服器 */
+if(x&&rc){shell(rollHTML({slot:x,warn:rc.warn,done:x.done,loading:x.done,students:rc.students.map(s=>Object.assign({},s,{st:'出席',note:''}))},d));count();applyPend()}
+else if(x)shell(rollHTML({slot:x,warn:false,done:false,sk:true,students:[]},d));
+else shell(SKT(12));
+if(!x||!rc||x.done){const r=await run('getRoster',T,d,p,c).catch(()=>null);if(!r){if(!rc)adminView('proxy');return}show(r)}}
 const slot=(x,d)=>`<div class="sl ${x.done?'dn':x.late?'lt':''}" onclick="openR('${d}',${x.period},'${esc(x.cls)}')"><div class="pn"><b>${x.period}</b><small>${x.start}</small></div>
-<div class="sb"><div class="t">${tr('{c} 班',{c:esc(x.cls)})}　${esc(sub(x.subject))}</div><div class="mu">${x.start}–${x.end}　${esc(x.teacher)}</div></div><span class="chip ${x.done?'g':x.late?'r':'a'}">${x.done?tr('已點名'):x.late?tr('逾時未點'):tr('待點名')}</span></div>`;
+<div class="sb"><div class="t">${tr('{c} 班',{c:esc(x.cls)})}　${esc(sub(x.subject))}</div><div class="mu">${x.start}–${x.end}　${esc(x.teacher)}${x.orig?'（'+tr('代課')+'：'+esc(x.orig)+'）':''}</div></div><span class="chip ${x.done?'g':x.late?'r':'a'}">${x.done?tr('已點名'):x.late?tr('逾時未點'):tr('待點名')}</span></div>`;
 async function dash(){$('#pg').innerHTML=`<div class="hd"><div><h1>${tr('今日出缺席')}</h1><div class="mu" id="up">&nbsp;</div></div><input type="date" id="d" value="${dash.d||U.today}"></div><div id="c"></div>`;
 $('#d').onchange=()=>{dash.d=$('#d').value;load()};
 async function load(){const d=$('#d').value,r=await run('adminDay',T,d).catch(()=>null);if(!r||!$('#c'))return;const s=r.stats,pend=s.total-s.done-s.late;
@@ -178,7 +241,7 @@ ${s.late?`<section><h2>${tr('逾時未點名（點擊可代點）')}</h2>${r.slo
 dash.d=dash.d||U.today;await load();timer=setInterval(load,(U.refresh||15)*1000)}
 async function proxy(){$('#pg').innerHTML=`<div class="hd"><div><h1>${tr('代點名')}</h1><div class="mu">${tr('可替任何老師的課點名，或修改已點名的紀錄')}</div></div><div class="fl"><input type="date" id="d" value="${proxy.d||U.today}" max="${U.today}"><input id="f" placeholder="${tr('篩選班級或教師')}"></div></div><div id="l" class="mu">${tr('載入中…')}</div>`;
 let S=[];const draw=()=>{const k=$('#f').value.trim(),d=$('#d').value;$('#l').innerHTML=S.filter(x=>!k||x.cls.includes(k)||x.teacher.includes(k)).map(x=>slot(x,d)).join('')||`<div class="empty">${tr('沒有符合的課堂')}</div>`};
-const load=async()=>{proxy.d=$('#d').value;const r=await run('adminDay',T,proxy.d).catch(()=>null);if(!r)return;S=r.slots;if(r.msg)$('#l').innerHTML=`<div class="empty">${esc(bm(r.msg))}</div>`;else draw()};
+const load=async()=>{proxy.d=$('#d').value;const r=await run('adminDay',T,proxy.d).catch(()=>null);if(!r)return;S=r.slots;PX={d:proxy.d,slots:S};if(!r.msg&&!RC[proxy.d]){const dd=proxy.d;rpc('adminRosters',T,dd).then(m=>{RC[dd]=m}).catch(()=>{})}if(r.msg)$('#l').innerHTML=`<div class="empty">${esc(bm(r.msg))}</div>`;else draw()};
 $('#d').onchange=load;$('#f').oninput=draw;load()}
 async function q(){const d=U.today;$('#pg').innerHTML=`<div class="hd"><h1>${tr('出缺席查詢')}</h1></div><div class="fl"><input type="date" id="f" value="${d}"><input type="date" id="e" value="${d}"><input id="c" placeholder="${tr('班級 如 701')}" size="12"><input id="k" placeholder="${tr('學生姓名')}" size="10"><button class="pri" id="go">${tr('查詢')}</button></div><div id="r"></div>`;
 $('#go').onclick=async()=>{const r=await run('adminQuery',T,$('#f').value,$('#e').value,$('#c').value.trim(),$('#k').value,'').catch(()=>null);if(r)$('#r').innerHTML=`<p class="mu">${tr('共 {n} 筆缺席紀錄',{n:r.length})}</p>`+tbl(r.map(x=>[x.date,x.period,x.cls,x.no,x.name,sub(x.subject),x.teacher,x.note]),['日期','節','班','座','姓名','科目','任課教師','備註'])}}
@@ -186,5 +249,5 @@ async function t(){const r=await run('adminTeachers',T).catch(()=>null);if(!r)re
 $('#pg').innerHTML=`<div class="hd"><div><h1>${tr('教師帳號')}</h1><div class="mu">${tr('未設定初始碼的教師無法登入。輸入生日月日四碼（如 0315），也可用來重設忘記的密碼或解除鎖定。')}</div></div></div>${r.map(x=>`<div class="ac"><span class="m">${esc(x.name)}<small>${esc(x.acct)}　${tr(x.role)}</small></span>
 <span class="chip ${x.locked?'r':x.hasPw?'g':x.hasCode?'a':'r'}">${tr(x.locked?'已鎖定':x.hasPw?'已自訂密碼':x.hasCode?'使用初始碼':'未設定')}</span><input id="c_${esc(x.acct)}" placeholder="${tr('新初始碼')}" size="8"><button class="ghost" onclick="setC('${esc(x.acct)}')">${tr('設定')}</button></div>`).join('')}`}
 async function setC(a){const v=document.getElementById('c_'+a).value;if(await run('adminSetCode',T,a,v).catch(()=>0)){toast('已設定');t()}}
-setTitle();document.documentElement.lang=LANG==='en'?'en':'zh-Hant';loginView();
+setTitle();loadQ();document.documentElement.lang=LANG==='en'?'en':'zh-Hant';loginView();
 </script></body></html>
