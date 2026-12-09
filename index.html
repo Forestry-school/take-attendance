@@ -95,13 +95,13 @@ const EN={'福瑞斯特<br>中小學':'Forestry<br>School','福瑞斯特':'Fores
 '未設定初始碼的教師無法登入。輸入生日月日四碼（如 0315），也可用來重設忘記的密碼或解除鎖定。':'Teachers without an initial code cannot sign in. Enter a 4-digit code (e.g. 0315); this also resets a forgotten password or unlocks an account.',
 '已鎖定':'Locked','已自訂密碼':'Custom password','使用初始碼':'Initial code','未設定':'Not set','新初始碼':'New initial code','設定':'Set','已設定':'Saved',
 '帳號或密碼錯誤':'Incorrect account or password','登入失敗過多，帳號暫時鎖定，請 10 分鐘後再試':'Too many failed attempts. Account locked for 10 minutes.','登入逾時，請重新登入':'Session expired. Please sign in again.',
-'無權限':'No permission','代課':'Substitute','儲存中':'Saving','載入已點名資料…':'Loading saved attendance…','有 {n} 筆點名尚未送出，登入後會自動補送。':'{n} attendance record(s) not sent yet. They will be sent automatically after you sign in.','未儲存':'Not saved','同步中…':'Syncing…','有 {n} 筆未儲存，點此重試':'{n} not saved — tap to retry','還有資料尚未同步，確定要登出嗎？':'Some changes are not synced yet. Sign out anyway?','儲存中…':'Saving…','請設定新密碼':'Set a new password','首次登入或仍使用初始密碼，必須先更改密碼才能使用系統。':'You are using the initial password. You must change it before using the system.','再輸入一次新密碼':'Confirm new password','兩次輸入的密碼不一致':'Passwords do not match','確認並進入':'Confirm and continue','請先修改密碼':'Please change your password first','新密碼不可與目前密碼相同':'The new password must differ from the current one','不可使用 0000 作為密碼':'0000 cannot be used as a password','目前密碼不正確':'Current password is incorrect','密碼需為四位數字':'Password must be 4 digits','密碼至少 4 碼':'Password must be at least 4 characters','不能點未來的日期':'Cannot take attendance for a future date',
+'無權限':'No permission','代課':'Substitute','儲存中':'Saving','未開始':'Not started','這堂課 {t} 才開始，開始後才能點名。':'This class starts at {t}. Attendance opens then.','載入已點名資料…':'Loading saved attendance…','有 {n} 筆點名尚未送出，登入後會自動補送。':'{n} attendance record(s) not sent yet. They will be sent automatically after you sign in.','未儲存':'Not saved','同步中…':'Syncing…','有 {n} 筆未儲存，點此重試':'{n} not saved — tap to retry','還有資料尚未同步，確定要登出嗎？':'Some changes are not synced yet. Sign out anyway?','儲存中…':'Saving…','請設定新密碼':'Set a new password','首次登入或仍使用初始密碼，必須先更改密碼才能使用系統。':'You are using the initial password. You must change it before using the system.','再輸入一次新密碼':'Confirm new password','兩次輸入的密碼不一致':'Passwords do not match','確認並進入':'Confirm and continue','請先修改密碼':'Please change your password first','新密碼不可與目前密碼相同':'The new password must differ from the current one','不可使用 0000 作為密碼':'0000 cannot be used as a password','目前密碼不正確':'Current password is incorrect','密碼需為四位數字':'Password must be 4 digits','密碼至少 4 碼':'Password must be at least 4 characters','不能點未來的日期':'Cannot take attendance for a future date',
 '超過 7 天，請洽學務處補登':'Over 7 days ago — please contact the Office of Student Affairs','找不到這堂課':'Class not found','週末無課程':'No classes on weekends','這天沒有您的課':'You have no classes on this day'};
 const SUBJ={'國文':'Chinese','國語':'Chinese','國語文':'Chinese','數學':'Math','英文':'English','自然':'Science','社會':'Social Studies','生活':'Living','健康':'Health','公民':'Civics','地理':'Geography','歷史':'History','體育':'P.E.','音樂':'Music','美術':'Art','視覺藝術':'Visual Arts','表演藝術':'Performing Arts','綜合':'Integrated Activities','資訊科技':'IT','生活科技':'Living Technology','資訊/生活科技':'IT / Living Tech','童軍':'Scouts','家政':'Home Economics','輔導':'Guidance','課輔':'Tutoring','本土語':'Local Language','班/週會':'Homeroom / Assembly','國際視野':'Global Vision','奧數':'Math Olympiad','邏輯思維':'Logical Thinking','閱讀理解':'Reading Comprehension','閱讀與寫作':'Reading & Writing','悅讀世界':'Reading World','漫遊世界':'World Tour','硬筆書法':'Handwriting','小提琴':'Violin','律動':'Rhythm & Movement','高爾夫':'Golf','趣讀古今文學':'Classical Literature','生活(美)':'Living (Art)','生活(音)':'Living (Music)'};
 const tr=(k,v)=>{let s=(LANG==='en'&&EN[k])||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
 const sub=s=>LANG==='en'?(SUBJ[s]||s):s;
 const bm=m=>{m=String(m||'').replace(/^Error:\s*/,'');if(LANG!=='en')return m;if(EN[m])return EN[m];let x;
-if(x=m.match(/^不在本學期上課期間（(.+) ～ (.+)）$/))return `Outside the semester (${x[1]} – ${x[2]})`;if(x=m.match(/^放假\/停課：(.*)$/))return 'Holiday / no classes'+(x[1]?': '+x[1]:'');return m};
+if(x=m.match(/^這堂課 (.+) 才開始，還不能點名$/))return `This class starts at ${x[1]}. Attendance is not open yet.`;if(x=m.match(/^不在本學期上課期間（(.+) ～ (.+)）$/))return `Outside the semester (${x[1]} – ${x[2]})`;if(x=m.match(/^放假\/停課：(.*)$/))return 'Holiday / no classes'+(x[1]?': '+x[1]:'');return m};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=d=>{const t=new Date(d+'T12:00:00');return LANG==='en'?t.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):`${t.getMonth()+1} 月 ${t.getDate()} 日　週${'日一二三四五六'[t.getDay()]}`};
 /* 週別顯示：學期週次・單雙週・四週循環。後端有回傳 cycle 就用它，否則以 (週次-1)%4+1 推算 */
@@ -109,6 +109,8 @@ const wkTxt=(w,t,c)=>{c=c||((w-1)%4)+1;
 return LANG==='en'?`Week ${w} · ${t==='單週'?'Odd':'Even'} · Cycle ${c}/4`:`第 ${w} 週・${t}・循環第 ${c} 週`};
 function setTitle(){document.title=LANG==='en'?'Forestry School – Attendance System':'福瑞斯特中小學－點名系統'}
 const mins=s=>{const [a,b]=s.split(':');return +a*60+ +b},nowM=()=>{const t=new Date();return t.getHours()*60+t.getMinutes()};
+/* 今天、還沒到上課時間的課：老師不能點名(補點過去的課、學務處代點名不受限；後端也會擋) */
+const notStarted=(x,d)=>U&&U.role!=='管理者'&&d===U.today&&!!x.start&&nowM()<mins(x.start)-(U.early||0);
 const langBtn=()=>`<button class="lang" onclick="setLang()">${LANG==='en'?'中文':'English'}</button>`;
 function setLang(){PEND=$('#stu')?[...document.querySelectorAll('#stu .tile')].map(e=>[e.dataset.id,e.dataset.st,e.querySelector('.nt').value]):null;
 LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('lang',LANG)}catch(e){}document.documentElement.lang=LANG==='en'?'en':'zh-Hant';setTitle();VIEW&&VIEW()}
@@ -142,13 +144,14 @@ const nm=s=>LANG==='en'&&s.en?s.en:s.name;
 
 /* ---- 點名名單(老師與管理者共用) ---- */
 const SKT=n=>`<div class="grid">${'<div class="tile sk"></div>'.repeat(n)}</div>`;
-function rollHTML(r,d){const x=r.slot;let live='';
+function rollHTML(r,d){const x=r.slot;let live='';const ns=notStarted(x,d);
 if(d===U.today&&x.start){const n=nowM(),a=mins(x.start),b=mins(x.end);if(n>=a&&n<=b)live=`<div class="lv"><i style="width:${Math.round((n-a)/(b-a)*100)}%"></i></div><span>${tr('上課中，距下課 {m} 分鐘',{m:b-n})}</span>`}
 return `<div class="ban"><div><div class="bc">${tr('{c} 班',{c:esc(x.cls)})}</div><div class="bs">${esc(sub(x.subject))}　${tr('第 {p} 節',{p:x.period})}　${x.start}–${x.end}${U.role==='管理者'?'　'+esc(x.teacher):''}</div>${r.done?`<span class="chip g">${tr('已點名，可修改')}</span> `:''}${x.orig?`<span class="chip a">${tr('代課')}：${esc(x.orig)}</span>`:''}</div><div class="bl">${live}</div></div>
+<div class="note" id="gate" style="display:${ns?'block':'none'}">${tr('這堂課 {t} 才開始，開始後才能點名。',{t:x.start})}</div>
 ${r.warn?`<div class="note">${tr('尚未建立此分組的學生名單，目前顯示全年級學生。請只把本組缺席的學生點成「缺席」，出席者不用動；並請學務處在「分組名單」工作表建立名單。')}</div>`:''}
 <div class="mu">${tr('預設全員出席。點一下姓名＝缺席，再點一下恢復出席。')}${r.loading?'　'+tr('載入已點名資料…'):''}</div>
 ${r.sk?SKT(12):`<div class="grid${r.loading?' ld':''}" id="stu">${r.students.map(s=>{const st=s.st==='出席'?'出席':'缺席';return `<div class="tile" data-id="${s.id}" data-st="${st}" onclick="tog(this)"><span class="no">${s.no}</span><b>${esc(nm(s))}</b>${LANG==='en'&&s.en?`<small>${esc(s.name)}</small>`:''}${r.warn?`<small>${esc(s.cls)}</small>`:''}<em>${tr(st)}</em><input class="nt" placeholder="${tr('備註（選填）')}" value="${esc(s.note)}" onclick="event.stopPropagation()"></div>`}).join('')}</div>
-<div class="dock"><div id="cnt"></div><button class="ghost" onclick="allIn()">${tr('全部出席')}</button><button class="pri" onclick="save()"${r.loading?' disabled':''}>${tr('儲存點名')}</button></div>`}`}
+<div class="dock"><div id="cnt"></div><button class="ghost" onclick="allIn()">${tr('全部出席')}</button><button class="pri" onclick="save()"${r.loading||ns?' disabled':''}>${tr('儲存點名')}</button></div>`}`}
 function setSt(t,v){t.dataset.st=v;t.querySelector('em').textContent=tr(v)}
 function tog(t){setSt(t,t.dataset.st==='缺席'?'出席':'缺席');count()}
 function count(){const n=document.querySelectorAll('#stu .tile').length,a=document.querySelectorAll('#stu .tile[data-st="缺席"]').length;$('#cnt').innerHTML=tr('應到 {n} 人　<b>{a}</b> 人缺席',{n,a})}
@@ -170,12 +173,12 @@ function persist(){try{const a=QUEUE.concat(FAILS,HOLD);if(a.length)localStorage
 function loadQ(){try{const lim=Date.now()-12*36e5;HOLD=JSON.parse(localStorage.getItem(QK)||'[]').filter(j=>j&&j.at>lim)}catch(e){HOLD=[]}}
 function flushNow(){if(!T||!QUEUE.length||!window.API_URL)return;(BUSY?QUEUE.slice(1):QUEUE).forEach(j=>{try{fetch(window.API_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'saveAttendance',args:[T,j.d,j.p,j.c,j.list]})}).catch(()=>{})}catch(e){}})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushNow()});window.addEventListener('pagehide',flushNow);
-function saveBg(){const list=[...document.querySelectorAll('#stu .tile')].map(e=>({id:e.dataset.id,st:e.dataset.st,note:e.querySelector('.nt').value}));
+function saveBg(){if(notStarted(cur.s,cur.d)){gate();return toast(tr('這堂課 {t} 才開始，開始後才能點名。',{t:cur.s.start}))}const list=[...document.querySelectorAll('#stu .tile')].map(e=>({id:e.dataset.id,st:e.dataset.st,note:e.querySelector('.nt').value}));
 const j={u:U.name,at:Date.now(),d:cur.d,p:cur.p,c:cur.c,list,key:cur.d+'|'+cur.p+'|'+cur.c};
 const head=BUSY?QUEUE[0]:null;QUEUE=QUEUE.filter(q=>q.key!==j.key||q===head);FAILS=FAILS.filter(q=>q.key!==j.key);
 QUEUE.push(j);applyLocal(j);SCH.items[SCH.i].sync='pend';
 toast(tr('已儲存，缺席 {a} 人',{a:list.filter(x=>x.st==='缺席').length}));
-const nx=SCH.items.findIndex((y,k)=>k>SCH.i&&!y.done);pick(nx>=0?nx:SCH.i);renderSync();pump()}
+const nx=SCH.items.findIndex((y,k)=>k>SCH.i&&!y.done&&!notStarted(y,SCH.d));pick(nx>=0?nx:SCH.i);renderSync();pump()}
 function applyLocal(j){const it=SCH.items.find(x=>x.period===j.p&&x.cls===j.c);if(it)it.done=true;
 const R0=SCH.R[j.p+'|'+j.c];if(R0){R0.done=true;R0.students.forEach(s=>{const e=j.list.find(l=>l.id===s.id);if(e){s.st=e.st;s.note=e.note}})}}
 function applyJobs(){QUEUE.concat(FAILS).forEach(j=>{if(!SCH||j.d!==SCH.d)return;applyLocal(j);const it=SCH.items.find(x=>x.period===j.p&&x.cls===j.c);if(it)it.sync=FAILS.includes(j)?'fail':'pend'})}
@@ -200,20 +203,22 @@ window.addEventListener('beforeunload',e=>{if(QUEUE.length||FAILS.length){e.prev
 async function teacherView(d,keep){clearInterval(timer);d=d||U.today;VIEW=()=>teacherView(d,SCH&&SCH.d===d?SCH.i:undefined);
 page(`<div class="hd"><div><h1>${fmt(d)}</h1><div id="wk" class="mu">&nbsp;</div></div><input type="date" id="d" value="${d}" max="${U.today}"></div><div id="chips"><div class="pcs">${'<div class="pc sk"></div>'.repeat(4)}</div></div><div id="roll">${SKT(12)}</div>`);
 $('#d').onchange=()=>teacherView($('#d').value||U.today);
-const r=await run('getSchedule',T,d).catch(()=>null);if(!r)return;SCH={d,items:r.items,R:r.rosters||{},i:0};applyJobs();
+const r=await run('getSchedule',T,d).catch(()=>null);if(!r)return;SCH={d,items:r.items,R:r.rosters||{},i:0};applyJobs();timer=setInterval(gate,15000);
 $('#wk').textContent=(r.week>0?wkTxt(r.week,r.type,r.cycle):'')+(r.items.length?tr('　共 {n} 堂，已點名 {k} 堂',{n:r.items.length,k:r.items.filter(x=>x.done).length}):'');
 if(!r.items.length){$('#roll').innerHTML=`<div class="empty">${esc(bm(r.msg))}</div>`;return}
 let i=keep;if(i===undefined){if(d!==U.today)i=Math.max(0,r.items.findIndex(x=>!x.done));else{const n=nowM(),L=r.items;
 i=L.findIndex(x=>x.start&&mins(x.start)<=n&&n<=mins(x.end)+5);if(i<0)i=L.findIndex(x=>x.start&&mins(x.start)>n);if(i<0)i=L.length-1}}
 pick(i)}
-function drawChips(){const i=SCH.i;$('#chips').innerHTML=`<div class="pcs">${SCH.items.map((y,j)=>`<button class="pc ${j===i?'on':''}" onclick="pick(${j})"><b>${tr('第{p}節',{p:y.period})}</b><span>${esc(y.cls)}</span>${y.orig?`<i>${tr('代課')}</i>`:''}${y.sync==='fail'?`<i class="er">${tr('未儲存')}</i>`:y.sync==='pend'?`<i>${tr('儲存中')}</i>`:y.done?`<i>${tr('已點')}</i>`:''}</button>`).join('')}</div>`}
+function drawChips(){const i=SCH.i;$('#chips').innerHTML=`<div class="pcs">${SCH.items.map((y,j)=>`<button class="pc ${j===i?'on':''}" onclick="pick(${j})"><b>${tr('第{p}節',{p:y.period})}</b><span>${esc(y.cls)}</span>${y.orig?`<i>${tr('代課')}</i>`:''}${!y.done&&notStarted(y,SCH.d)?`<i style="color:var(--mu)">${tr('未開始')}</i>`:''}${y.sync==='fail'?`<i class="er">${tr('未儲存')}</i>`:y.sync==='pend'?`<i>${tr('儲存中')}</i>`:y.done?`<i>${tr('已點')}</i>`:''}</button>`).join('')}</div>`}
+function gate(){if(!U||U.role==='管理者'||!SCH)return;if($('#chips'))drawChips();const b=document.querySelector('.dock .pri'),g=$('#gate');if(!cur||!cur.s||!b||!g)return;
+const ns=notStarted(cur.s,cur.d);g.style.display=ns?'block':'none';if(!b.dataset.busy)b.disabled=ns}
 function syncCur(){if(!cur||!SCH||!$('#stu'))return;const R0=SCH.R[cur.p+'|'+cur.c];if(!R0)return;
 document.querySelectorAll('#stu .tile').forEach(e=>{const s=R0.students.find(z=>z.id===e.dataset.id);if(s){s.st=e.dataset.st;s.note=e.querySelector('.nt').value}})}
 async function pick(i){syncCur();SCH.i=i;const x=SCH.items[i];
 drawChips();
 const key=x.period+'|'+x.cls;let r=SCH.R[key];
 if(!r){$('#roll').innerHTML=SKT(12);r=await run('getRoster',T,SCH.d,x.period,x.cls).catch(()=>null);if(!r||SCH.i!==i)return;SCH.R[key]=r}
-cur={d:SCH.d,p:x.period,c:x.cls};$('#roll').innerHTML=rollHTML(r,SCH.d);count();applyPend()}
+cur={d:SCH.d,p:x.period,c:x.cls,s:x};$('#roll').innerHTML=rollHTML(r,SCH.d);count();applyPend()}
 
 /* ---- 學務處 ---- */
 function adminView(tab){clearInterval(timer);VIEW=()=>adminView(tab);page('<div id="pg"></div>',tab);({dash,proxy,q,t}[tab])()}
